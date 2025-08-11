@@ -1,0 +1,202 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "1a4ba8a6-09c2-4399-a39f-4dfd18c0005c",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/BHzefUZlZRKWxkTck/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer apify_api_Rsaq22gQbida4S1Ktv7lP33eCWdbMg4q15VE"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n    \"companyName\": [\n        \"Google\",\n        \"Microsoft\"\n    ],\n    \"location\": \"United States\",\n    \"proxy\": {\n        \"useApifyProxy\": true,\n        \"apifyProxyGroups\": [\n            \"RESIDENTIAL\"\n        ]\n    },\n    \"rows\": 5,\n    \"title\": \"Machine Learning\"\n}",
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "b74bf2b5-f1c3-465b-be30-2ecae43ab457",
+      "name": "Linkedin Job Scraper"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1gjF59MePuZJNczHIaHZ1gZMK5dTCgGdxv66lKGh1swg",
+          "mode": "list",
+          "cachedResultName": "N8N Job wala",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gjF59MePuZJNczHIaHZ1gZMK5dTCgGdxv66lKGh1swg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gjF59MePuZJNczHIaHZ1gZMK5dTCgGdxv66lKGh1swg/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "TItle": "={{ $json.title }}",
+            "Company Name": "={{ $json.companyName }}",
+            "Employment Type": "={{ $json.contractType }}",
+            "Industry": "={{ $json.sector }}",
+            "Job Function": "={{ $json.workType }}",
+            "Description ": "={{ $json.description }}",
+            "Job Link": "={{ $json.applyUrl }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "TItle",
+              "displayName": "TItle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Employment Type",
+              "displayName": "Employment Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Industry",
+              "displayName": "Industry",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Job Function",
+              "displayName": "Job Function",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Description ",
+              "displayName": "Description ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Job Link",
+              "displayName": "Job Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        416,
+        0
+      ],
+      "id": "87b94129-a3cf-4c83-bc73-c6f4ebdbb782",
+      "name": "Linkedin Jobs",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "kbeByJ3ONCuxFkT1",
+          "name": "Google Sheets account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Linkedin Job Scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Linkedin Job Scraper": {
+      "main": [
+        [
+          {
+            "node": "Linkedin Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "d3a76ab4-1c76-40fb-b07b-a7164d67e461",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "780273d1601256b7e6ba8e9fc75553813e5f96d29ab7792bcec38e042109f731"
+  },
+  "id": "aOW1gLTSEJFQ3jhl",
+  "tags": []
+}
